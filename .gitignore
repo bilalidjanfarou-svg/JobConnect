@@ -1,0 +1,25 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets et configuration locale
+.env
+.env.local
+
+# Django
+media/
+staticfiles/
+db.sqlite3
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+
+# Éditeur / système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
