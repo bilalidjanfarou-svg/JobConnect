@@ -51,3 +51,7 @@ def admin_account(db):
         first_name="Admin",
         last_name="Root",
     )
+
+@pytest.fixture
+def other_recruiter_user(db):
+    return make_user("recruteur2@example.com", User.Role.RECRUITER)
