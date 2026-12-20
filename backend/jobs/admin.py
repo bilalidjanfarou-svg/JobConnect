@@ -20,8 +20,13 @@ class JobAdmin(admin.ModelAdmin):
 
     @admin.action(description="Suspendre les offres sélectionnées")
     def suspend_jobs(self, request, queryset):
-        queryset.update(status=Job.Status.SUSPENDED)
+        # On enregistre une par une pour déclencher les notifications
+        for job in queryset.exclude(status=Job.Status.SUSPENDED):
+            job.status = Job.Status.SUSPENDED
+            job.save(update_fields=["status", "updated_at"])
 
     @admin.action(description="Lever la suspension (retour en brouillon)")
     def restore_jobs(self, request, queryset):
-        queryset.filter(status=Job.Status.SUSPENDED).update(status=Job.Status.DRAFT)
+        for job in queryset.filter(status=Job.Status.SUSPENDED):
+            job.status = Job.Status.DRAFT
+            job.save(update_fields=["status", "updated_at"])
