@@ -1,7 +1,7 @@
 from datetime import timedelta
 from decimal import Decimal, InvalidOperation
 
-from django.db.models import Q
+from django.db.models import ProtectedError, Q
 from django.utils import timezone
 from rest_framework import viewsets
 from rest_framework.decorators import action
@@ -216,7 +216,12 @@ class JobViewSet(viewsets.ModelViewSet):
     def destroy(self, request, *args, **kwargs):
         job = self.get_object()
         self.refuse_if_suspended(job)
-        job.delete()
+        try:
+            job.delete()
+        except ProtectedError:
+            raise ValidationError(
+                {"detail": "Cette offre a des candidatures : clôturez-la au lieu de la supprimer."}
+            )
         return Response(status=204)
 
     @action(detail=False, methods=["get"])
