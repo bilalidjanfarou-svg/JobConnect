@@ -190,6 +190,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = "accounts.User"
 
-
+# Fichiers privés (CV) : jamais servis directement par une URL publique
+PRIVATE_MEDIA_ROOT = BASE_DIR / "private_media"
 
 

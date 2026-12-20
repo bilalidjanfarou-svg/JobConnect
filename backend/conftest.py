@@ -2,6 +2,20 @@ import pytest
 from django.core.cache import cache
 from rest_framework.test import APIClient
 
+from accounts.models import User
+
+PASSWORD = "Mot2Passe!Solide"
+
+
+def make_user(email, role):
+    return User.objects.create_user(
+        email=email,
+        password=PASSWORD,
+        first_name="Test",
+        last_name="User",
+        role=role,
+    )
+
 
 @pytest.fixture(autouse=True)
 def clear_throttle_cache():
@@ -12,3 +26,28 @@ def clear_throttle_cache():
 @pytest.fixture
 def api_client():
     return APIClient()
+
+
+@pytest.fixture
+def candidate_user(db):
+    return make_user("candidat1@example.com", User.Role.CANDIDATE)
+
+
+@pytest.fixture
+def other_candidate_user(db):
+    return make_user("candidat2@example.com", User.Role.CANDIDATE)
+
+
+@pytest.fixture
+def recruiter_user(db):
+    return make_user("recruteur1@example.com", User.Role.RECRUITER)
+
+
+@pytest.fixture
+def admin_account(db):
+    return User.objects.create_superuser(
+        email="admin1@example.com",
+        password=PASSWORD,
+        first_name="Admin",
+        last_name="Root",
+    )
