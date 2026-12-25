@@ -220,7 +220,10 @@ class JobViewSet(viewsets.ModelViewSet):
             job.delete()
         except ProtectedError:
             raise ValidationError(
-                {"detail": "Cette offre a des candidatures : clôturez-la au lieu de la supprimer."}
+                {
+                    "detail": "Cette offre est liée à des candidatures ou à des "
+                    "signalements : clôturez-la au lieu de la supprimer."
+                }
             )
         return Response(status=204)
 

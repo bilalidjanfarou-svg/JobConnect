@@ -15,6 +15,8 @@ urlpatterns = [
     path("api/notifications/", include("notifications.urls")),
     path("api/jobs/", include("jobs.urls")),
     path("api/applications/", include("applications.urls")),
+    path("api/reports/", include("reports.urls")),
+    path("api/admin/", include("administration.urls")),
 ]
 
 if settings.DEBUG:

@@ -53,6 +53,8 @@ INSTALLED_APPS = [
     "jobs",
     "applications",
     "notifications",
+    "reports",
+    "administration",
 ]
 
 MIDDLEWARE = [
@@ -166,6 +168,7 @@ REST_FRAMEWORK = {
         "register": "5/hour",
         "job_create": "20/day",
         "apply": "30/day",
+        "report": "10/day",
     },
 }
 
