@@ -49,11 +49,11 @@ def make_job(company, category, **overrides):
     return Job.objects.create(**data)
 
 
-def job_payload(category, **overrides):
+def job_payload(base_category, **overrides):
     payload = {
         "title": "Développeur Django",
         "description": "Nous recherchons un développeur Django.",
-        "category": category.pk,
+        "category": base_category.pk,
         "country": "tg",
         "city": "Kara",
         "experience_level": "junior",

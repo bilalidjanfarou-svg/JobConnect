@@ -55,3 +55,8 @@ def admin_account(db):
 @pytest.fixture
 def other_recruiter_user(db):
     return make_user("recruteur2@example.com", User.Role.RECRUITER)
+
+@pytest.fixture(autouse=True)
+def fast_password_hasher(settings):
+    """Hacheur rapide pour les tests : n'affecte jamais le vrai site."""
+    settings.PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
